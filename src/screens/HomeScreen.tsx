@@ -22,12 +22,7 @@ const HomeScreen = () => {
       //   .catch((err) => console.log(err));
 
       // using axios
-      try {
-        const response = await axios.get("https://dummyjson.com/products");
-        setProducts(response.data.products);
-      } catch (error) {
-        console.error(error);
-      }
+      
     };
     fetchData();
   }, []);
