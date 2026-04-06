@@ -1,30 +1,15 @@
-import { StyleSheet, Text, View, FlatList } from "react-native";
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { StyleSheet, View, FlatList } from "react-native";
+import React, { useEffect } from "react";
 import ProductCard from "../components/ProductCard";
+import { useAppDispatch,useAppSelector } from "../redux/store/hooks";
+import { fetchProducts } from "../redux/slices/productSlice";
 
-interface Product {
-  id: number;
-  thumbnail: string;
-  title: string;
-  price: number;
-  rating: number;
-}
 
 const HomeScreen = () => {
-  const [products, setProducts] = useState<Product[]>([]);
+  const dispatch = useAppDispatch();
+  const {products,loading,error} = useAppSelector((state)=>state.products);
   useEffect(() => {
-    const fetchData = async () => {
-      // using fetch API
-      // fetch("https://dummyjson.com/products")
-      //   .then((res) => res.json())
-      //   .then((data) => setProducts(data.products))
-      //   .catch((err) => console.log(err));
-
-      // using axios
-      
-    };
-    fetchData();
+    dispatch(fetchProducts());
   }, []);
   return (
     <View style={styles.container}>
